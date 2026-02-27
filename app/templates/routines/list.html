@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% block title %}Mis Rutinas — SmartGym AI{% endblock %}
+{% block content %}
+<div class="container">
+  <div class="page-header">
+    <div style="display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:1rem;">
+      <div>
+        <h1>Mis Rutinas 🏋️</h1>
+        <p>Tus entrenamientos personalizados y los planes preestablecidos</p>
+      </div>
+      <a href="{{ url_for('routines.generate') }}" class="btn btn-primary">✨ Generar con IA</a>
+    </div>
+  </div>
+
+  <div data-tab-container>
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="preset">📆 Preestablecidas <span class="badge badge-muted" style="margin-left:.35rem;">{{ preset_routines|length }}</span></button>
+      <button class="tab-btn" data-tab="mine">🤖 Mis rutinas <span class="badge badge-muted" style="margin-left:.35rem;">{{ user_routines|length }}</span></button>
+    </div>
+
+    <!-- Preestablecidas -->
+    <div class="tab-panel active" data-tab-panel="preset">
+      {% if preset_routines %}
+      <div class="routines-grid">
+        {% for r in preset_routines|sort(attribute='day_index') %}
+        <div class="routine-card">
+          <div class="preset-marker"></div>
+          <span class="day-pill">{{ r.day_of_week }}</span>
+          <div>
+            <div class="title">{{ r.title }}</div>
+            <div class="muscle">{{ r.muscle_group }}</div>
+            {% if r.description %}<div class="text-sm text-muted mt-1">{{ r.description[:80] }}...</div>{% endif %}
+          </div>
+          <div class="exercise-count">🏋️ {{ r.exercises|length }} ejercicios</div>
+          <div class="card-footer">
+            <a href="{{ url_for('routines.detail', routine_id=r.id) }}" class="btn btn-primary btn-sm">Ver rutina →</a>
+            <span class="badge badge-muted">Preset</span>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+      {% else %}
+      <div class="empty-state">
+        <div class="icon">📭</div>
+        <h3>Sin rutinas preestablecidas</h3>
+        <p>Ejecuta <code>flask seed-db</code> para cargar las rutinas base.</p>
+      </div>
+      {% endif %}
+    </div>
+
+    <!-- Mis rutinas -->
+    <div class="tab-panel" data-tab-panel="mine">
+      {% if user_routines %}
+      <div class="routines-grid">
+        {% for r in user_routines %}
+        <div class="routine-card">
+          <span class="day-pill">{{ r.day_of_week }}</span>
+          <div>
+            <div class="title">{{ r.title }}</div>
+            <div class="muscle">{{ r.muscle_group }}</div>
+          </div>
+          <div class="exercise-count">
+            🏋️ {{ r.exercises|length }} ejercicios
+            {% if r.ai_generated %}<span class="badge badge-ai" style="margin-left:.5rem;">✨ IA</span>{% endif %}
+          </div>
+          <div class="card-footer">
+            <a href="{{ url_for('routines.detail', routine_id=r.id) }}" class="btn btn-primary btn-sm">Ver →</a>
+            <div class="card-actions">
+              <form method="POST" action="{{ url_for('routines.delete', routine_id=r.id) }}" style="display:inline;">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+                <button type="submit" class="btn btn-danger btn-sm" data-confirm="¿Eliminar esta rutina?">🗑</button>
+              </form>
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+      {% else %}
+      <div class="empty-state card">
+        <div class="icon">🤖</div>
+        <h3>Aún no tienes rutinas propias</h3>
+        <p>Usa la IA para generar un plan personalizado según tus objetivos y nivel.</p>
+        <a href="{{ url_for('routines.generate') }}" class="btn btn-primary">✨ Generar mi primera rutina</a>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

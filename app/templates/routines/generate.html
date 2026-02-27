@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+{% block title %}Generar Rutina con IA — SmartGym AI{% endblock %}
+{% block content %}
+<div class="container">
+  <div class="generate-header">
+    <p class="section-label">Inteligencia Artificial</p>
+    <h1 class="display">CREA TU RUTINA<br>PERFECTA ✨</h1>
+    <p style="color:var(--text-muted);max-width:480px;margin:.75rem auto 0;font-size:.95rem;">Cuéntanos tus objetivos y la IA diseñará un plan completamente personalizado para ti.</p>
+  </div>
+
+  <div class="generate-form">
+    <form method="POST" action="{{ url_for('routines.generate') }}" id="generate-form">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+
+      <!-- Objetivo -->
+      <div class="form-group">
+        <label class="form-label">¿Cuál es tu objetivo principal?</label>
+        <div class="option-cards">
+          <label class="option-card">
+            <input type="radio" name="goal" value="tonificar" {% if user.goal == 'tonificar' %}checked{% endif %} />
+            <div class="icon">💪</div>
+            <div class="label-text">Tonificar</div>
+          </label>
+          <label class="option-card">
+            <input type="radio" name="goal" value="ganar_masa" {% if user.goal == 'ganar_masa' %}checked{% endif %} />
+            <div class="icon">📈</div>
+            <div class="label-text">Ganar masa</div>
+          </label>
+          <label class="option-card">
+            <input type="radio" name="goal" value="perder_peso" {% if user.goal == 'perder_peso' %}checked{% endif %} />
+            <div class="icon">🔥</div>
+            <div class="label-text">Perder peso</div>
+          </label>
+          <label class="option-card">
+            <input type="radio" name="goal" value="resistencia" {% if user.goal == 'resistencia' %}checked{% endif %} />
+            <div class="icon">🏃</div>
+            <div class="label-text">Resistencia</div>
+          </label>
+        </div>
+      </div>
+
+      <!-- Días -->
+      <div class="form-group mt-3">
+        <label class="form-label">¿Cuántos días a la semana entrenas?</label>
+        <div class="option-cards">
+          {% for d in [2, 3, 4, 5, 6] %}
+          <label class="option-card">
+            <input type="radio" name="days" value="{{ d }}" {% if d == 3 %}checked{% endif %} />
+            <div class="icon">{{ d }}</div>
+            <div class="label-text">{{ 'días' if d > 1 else 'día' }}</div>
+          </label>
+          {% endfor %}
+        </div>
+      </div>
+
+      <!-- Equipamiento -->
+      <div class="form-group mt-3">
+        <label class="form-label">¿Con qué equipamiento cuentas?</label>
+        <div class="option-cards">
+          <label class="option-card">
+            <input type="radio" name="equipment" value="Gym completo con máquinas y pesos libres" checked />
+            <div class="icon">🏋️</div>
+            <div class="label-text">Gym completo</div>
+          </label>
+          <label class="option-card">
+            <input type="radio" name="equipment" value="Solo mancuernas y barra" />
+            <div class="icon">🏠</div>
+            <div class="label-text">Casa / pesos</div>
+          </label>
+          <label class="option-card">
+            <input type="radio" name="equipment" value="Sin equipamiento, solo peso corporal" />
+            <div class="icon">🤸</div>
+            <div class="label-text">Calistenia</div>
+          </label>
+        </div>
+      </div>
+
+      <!-- Info del usuario -->
+      <div class="card mt-3" style="background:var(--bg-secondary);">
+        <p class="text-sm text-muted" style="margin-bottom:.75rem;">ℹ️ La IA también usará tu perfil guardado:</p>
+        <div style="display:flex;gap:1.5rem;flex-wrap:wrap;">
+          <div><span class="text-sm fw-bold">Nivel:</span> <span class="badge badge-muted">{{ user.level.capitalize() }}</span></div>
+          {% if user.weight %}<div><span class="text-sm fw-bold">Peso:</span> <span class="badge badge-muted">{{ user.weight }} kg</span></div>{% endif %}
+          {% if user.age %}<div><span class="text-sm fw-bold">Edad:</span> <span class="badge badge-muted">{{ user.age }} años</span></div>{% endif %}
+        </div>
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-lg btn-block mt-3" id="generate-btn">
+        ✨ Generar mi rutina personalizada
+      </button>
+    </form>
+
+    <div class="card mt-2" style="text-align:center;background:var(--bg-secondary);">
+      <p class="text-sm text-muted">🔒 La rutina se guardará automáticamente en tu cuenta</p>
+    </div>
+  </div>
+</div>
+{% endblock %}

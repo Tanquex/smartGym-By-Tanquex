@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+{% block title %}SmartGym AI — Tu Entrenador Personal con Inteligencia Artificial{% endblock %}
+{% block content %}
+
+<!-- Hero -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-eyebrow">
+        <div class="dot" style="width:8px;height:8px;background:var(--accent);border-radius:50%;"></div>
+        <span>Entrenamiento inteligente</span>
+      </div>
+      <h1 class="hero-title display">
+        ENTRENA<br>
+        <span class="highlight">MÁS LISTO,</span><br>
+        NO MÁS DURO
+      </h1>
+      <p class="hero-desc">
+        SmartGym AI combina inteligencia artificial, videos de técnica en tiempo real
+        y rutinas preestablecidas por expertos para llevar tu entrenamiento al siguiente nivel.
+        Completamente gratis.
+      </p>
+      <div class="hero-actions">
+        <a href="{{ url_for('auth.register') }}" class="btn btn-primary btn-lg">
+          🚀 Crear cuenta gratis
+        </a>
+        <a href="{{ url_for('auth.login') }}" class="btn btn-outline btn-lg">
+          Iniciar sesión
+        </a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="num display">6</div>
+          <div class="lbl">Rutinas preestablecidas</div>
+        </div>
+        <div class="hero-stat">
+          <div class="num display">IA</div>
+          <div class="lbl">Planes personalizados</div>
+        </div>
+        <div class="hero-stat">
+          <div class="num display">24/7</div>
+          <div class="lbl">Coach virtual disponible</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-visual">💪</div>
+</section>
+
+<!-- Features -->
+<section class="features-section" style="background:var(--bg-secondary);">
+  <div class="container">
+    <p class="section-label">¿Por qué SmartGym AI?</p>
+    <h2 class="section-title display">TODO LO QUE<br>NECESITAS</h2>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">🎯</div>
+        <div class="feature-title">Rutinas Preestablecidas</div>
+        <p class="feature-desc">6 rutinas listas para empezar hoy mismo. Pecho, espalda, piernas, hombros, cardio y full body — diseñadas por expertos.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🤖</div>
+        <div class="feature-title">Generación con IA</div>
+        <p class="feature-desc">Dinos tu nivel, objetivo y días disponibles. La IA crea un plan 100% personalizado en segundos.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🎥</div>
+        <div class="feature-title">Videos en Cada Ejercicio</div>
+        <p class="feature-desc">Cada ejercicio incluye un video tutorial de YouTube integrado. Aprende la técnica correcta antes de ejecutar.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🌤️</div>
+        <div class="feature-title">Cardio Inteligente</div>
+        <p class="feature-desc">El sistema revisa el clima de tu ciudad en tiempo real y recomienda si hacer cardio al aire libre o en interiores.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">💬</div>
+        <div class="feature-title">Coach Virtual 24/7</div>
+        <p class="feature-desc">¿Tienes dudas sobre técnica o nutrición? El Coach Alex está disponible en todo momento para responder tus preguntas.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📱</div>
+        <div class="feature-title">Diseño Responsive</div>
+        <p class="feature-desc">Funciona perfecto en tu celular. Llévalo contigo al gym y consulta tu rutina o el coach directamente desde la app.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA Final -->
+<section style="padding:5rem 0; text-align:center;">
+  <div class="container">
+    <h2 class="display" style="font-size:clamp(2rem,5vw,4rem);margin-bottom:1rem;">EMPIEZA HOY.<br>ES GRATIS.</h2>
+    <p style="color:var(--text-muted);max-width:400px;margin:0 auto 2rem;">Sin tarjeta de crédito. Sin compromisos. Solo resultados.</p>
+    <a href="{{ url_for('auth.register') }}" class="btn btn-primary btn-lg">Crear mi cuenta →</a>
+  </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block title %}Crear Cuenta — SmartGym AI{% endblock %}
+{% block content %}
+<div class="auth-page" style="padding-top:var(--navbar-h);">
+  <div class="auth-panel-left">
+    <div class="big-text">CREA TU<br>RUTINA</div>
+    <p class="sub-text">Únete a SmartGym AI. Gratis para siempre. IA personalizada para tus objetivos.</p>
+  </div>
+  <div class="auth-panel-right" style="overflow-y:auto;">
+    <div class="auth-form">
+      <div class="auth-logo">SmartGym<span>AI</span></div>
+      <h1 class="auth-title">Crea tu cuenta 🏋️</h1>
+      <p class="auth-sub">Empieza tu transformación hoy mismo</p>
+
+      <form method="POST" action="{{ url_for('auth.register') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+        <div class="form-group">
+          <label class="form-label">Nombre completo *</label>
+          <input type="text" name="name" class="form-control" placeholder="Tu nombre" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Correo electrónico *</label>
+          <input type="email" name="email" class="form-control" placeholder="tucorreo@ejemplo.com" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Contraseña *</label>
+          <input type="password" name="password" class="form-control" placeholder="Mínimo 8 caracteres" required minlength="8" />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Ciudad</label>
+            <input type="text" name="city" class="form-control" placeholder="Ej: Guadalajara" value="Guadalajara" />
+            <span class="form-hint">Para el clima y cardio</span>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Nivel</label>
+            <select name="level" class="form-control form-select">
+              <option value="principiante">🟢 Principiante</option>
+              <option value="intermedio">🟡 Intermedio</option>
+              <option value="avanzado">🔴 Avanzado</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Objetivo principal</label>
+          <select name="goal" class="form-control form-select">
+            <option value="tonificar">💪 Tonificar y definir</option>
+            <option value="ganar_masa">📈 Ganar masa muscular</option>
+            <option value="perder_peso">🔥 Perder peso</option>
+            <option value="resistencia">🏃 Mejorar resistencia</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Peso (kg)</label>
+            <input type="number" name="weight" class="form-control" placeholder="70" min="30" max="250" step="0.5" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Edad</label>
+            <input type="number" name="age" class="form-control" placeholder="25" min="14" max="90" />
+          </div>
+        </div>
+        <button type="submit" class="btn btn-dark btn-lg btn-block">Crear mi cuenta →</button>
+      </form>
+
+      <div class="auth-divider">¿Ya tienes cuenta?</div>
+      <a href="{{ url_for('auth.login') }}" class="btn btn-outline btn-block">Iniciar sesión</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

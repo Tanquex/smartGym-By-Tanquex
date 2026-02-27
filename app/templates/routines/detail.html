@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+{% block title %}{{ routine.title }} — SmartGym AI{% endblock %}
+{% block content %}
+<div class="container">
+  <!-- Breadcrumb -->
+  <div style="padding:1.5rem 0 0;display:flex;align-items:center;gap:.5rem;font-size:.875rem;color:var(--text-muted);">
+    <a href="{{ url_for('dashboard.index') }}" style="color:var(--text-muted);">Dashboard</a>
+    <span>›</span>
+    <a href="{{ url_for('routines.list_routines') }}" style="color:var(--text-muted);">Rutinas</a>
+    <span>›</span>
+    <span style="color:var(--text);">{{ routine.title }}</span>
+  </div>
+
+  <!-- Header de rutina -->
+  <div class="page-header">
+    <div style="display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:1rem;">
+      <div>
+        <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:.5rem;flex-wrap:wrap;">
+          <span class="badge badge-accent">{{ routine.day_of_week }}</span>
+          <span class="badge badge-muted">{{ routine.muscle_group }}</span>
+          {% if routine.is_preset %}<span class="badge badge-muted">📋 Preestablecida</span>{% endif %}
+          {% if routine.ai_generated %}<span class="badge badge-ai">✨ Generada por IA</span>{% endif %}
+        </div>
+        <h1>{{ routine.title }}</h1>
+        {% if routine.description %}<p>{{ routine.description }}</p>{% endif %}
+      </div>
+      <a href="{{ url_for('routines.list_routines') }}" class="btn btn-outline btn-sm">← Volver</a>
+    </div>
+  </div>
+
+  <!-- Resumen -->
+  <div class="stats-grid" style="margin-bottom:2rem;">
+    <div class="stat-card">
+      <span class="label">Ejercicios</span>
+      <span class="value display">{{ exercises_with_videos|length }}</span>
+    </div>
+    <div class="stat-card">
+      <span class="label">Series totales</span>
+      <span class="value display">{{ exercises_with_videos|map(attribute='exercise')|map(attribute='sets')|sum }}</span>
+    </div>
+    <div class="stat-card">
+      <span class="label">Día</span>
+      <span class="value" style="font-size:1.1rem;font-weight:700;">{{ routine.day_of_week }}</span>
+    </div>
+  </div>
+
+  <!-- Lista de ejercicios -->
+  <h2 style="font-size:1.1rem;font-weight:700;margin-bottom:1.25rem;">Ejercicios de la rutina</h2>
+  <div class="exercise-list">
+    {% for item in exercises_with_videos %}
+    {% set ex = item.exercise %}
+    {% set video = item.video %}
+    <div class="exercise-item">
+      <div class="exercise-num">{{ loop.index }}</div>
+      <div class="exercise-info">
+        <div class="exercise-name">{{ ex.name }}</div>
+        <div class="exercise-meta">
+          <span>📦 {{ ex.sets }} series</span>
+          <span>🔁 {{ ex.reps }} reps</span>
+          {% if ex.rest_seconds > 0 %}
+          <span>⏱️ {{ ex.rest_seconds }}s descanso</span>
+          {% endif %}
+        </div>
+        {% if ex.notes %}
+        <div class="text-sm text-muted mt-1">💡 {{ ex.notes }}</div>
+        {% endif %}
+      </div>
+      <!-- Video YouTube -->
+      {% if video %}
+      <div class="exercise-video">
+        {% if video.placeholder %}
+        <div class="video-placeholder" title="Configura YouTube API para ver videos reales" onclick="alert('Añade tu YouTube API Key en el archivo .env para ver videos de ejercicios')">
+          🎥
+        </div>
+        {% else %}
+        <iframe
+          src="{{ video.embed_url }}"
+          loading="lazy"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen
+        ></iframe>
+        {% endif %}
+      </div>
+      {% endif %}
+    </div>
+    {% endfor %}
+  </div>
+
+  <!-- Footer acciones -->
+  <div style="margin-top:2rem;padding:1.5rem 0;border-top:1px solid var(--border);display:flex;gap:1rem;flex-wrap:wrap;">
+    <a href="{{ url_for('routines.list_routines') }}" class="btn btn-outline">← Ver todas las rutinas</a>
+    <a href="{{ url_for('routines.generate') }}" class="btn btn-primary">✨ Generar otra con IA</a>
+    {% if not routine.is_preset and routine.user_id == current_user.id %}
+    <form method="POST" action="{{ url_for('routines.delete', routine_id=routine.id) }}" style="margin-left:auto;">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+      <button type="submit" class="btn btn-danger" data-confirm="¿Eliminar esta rutina permanentemente?">🗑️ Eliminar</button>
+    </form>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block title %}Inicio{% endblock %}
+
+{% block content %}
+<!-- ── Hero ──────────────────────────────────────────── -->
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-eyebrow">✨ Entrenamiento impulsado por IA</div>
+      <h1 class="hero-title">Tu mejor rutina,<br><em>diseñada por IA</em></h1>
+      <p class="hero-subtitle">Genera planes de entrenamiento personalizados, visualiza videos de técnica y consulta a tu entrenador virtual 24/7.</p>
+      <div class="hero-actions">
+        <a href="{{ url_for('auth.register') }}" class="btn btn-primary btn-lg">Comenzar gratis →</a>
+        <a href="{{ url_for('auth.login') }}"    class="btn btn-ghost btn-lg">Ya tengo cuenta</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Features ──────────────────────────────────────── -->
+<section style="padding: 80px 0; background: var(--bg-subtle);">
+  <div class="container">
+    <div class="section-header" style="text-align:center; margin-bottom:48px;">
+      <h2>Todo lo que necesitas</h2>
+      <p>En una sola plataforma, completamente gratis</p>
+    </div>
+    <div class="grid-3">
+      <div class="card" style="text-align:center;">
+        <div style="font-size:2.4rem; margin-bottom:12px;">🤖</div>
+        <h3>Rutinas con IA</h3>
+        <p style="color:var(--text-muted); margin-top:8px; font-size:.9rem;">GPT-4 genera un plan personalizado según tu nivel, objetivo y días disponibles.</p>
+      </div>
+      <div class="card" style="text-align:center;">
+        <div style="font-size:2.4rem; margin-bottom:12px;">🎥</div>
+        <h3>Videos de técnica</h3>
+        <p style="color:var(--text-muted); margin-top:8px; font-size:.9rem;">Cada ejercicio incluye un video tutorial de YouTube integrado directamente.</p>
+      </div>
+      <div class="card" style="text-align:center;">
+        <div style="font-size:2.4rem; margin-bottom:12px;">🌤️</div>
+        <h3>Clima en tiempo real</h3>
+        <p style="color:var(--text-muted); margin-top:8px; font-size:.9rem;">Recomendaciones de cardio indoor/outdoor según el clima de tu ciudad.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Preset routines preview ───────────────────────── -->
+{% if presets %}
+<section style="padding: 80px 0;">
+  <div class="container">
+    <div class="section-header">
+      <h2>Rutinas preestablecidas</h2>
+      <p>Comienza de inmediato con nuestros planes creados por expertos</p>
+    </div>
+    <div class="preset-grid">
+      {% for r in presets %}
+      <div class="preset-mini">
+        <div class="preset-mini-day">{{ r.day_of_week }}</div>
+        <div class="preset-mini-title">{{ r.title }}</div>
+        <div class="preset-mini-muscle">{{ r.muscle_group }}</div>
+        <div style="margin-top:10px; font-size:.8rem; color:var(--text-muted);">{{ r.exercise_count }} ejercicios</div>
+      </div>
+      {% endfor %}
+    </div>
+    <div style="margin-top:28px;">
+      <a href="{{ url_for('auth.register') }}" class="btn btn-primary">Ver todas las rutinas →</a>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<!-- ── CTA Bottom ─────────────────────────────────────── -->
+<section style="padding: 80px 0; background: var(--bg-subtle);">
+  <div class="container" style="text-align:center;">
+    <h2>Empieza hoy, es gratis</h2>
+    <p style="color:var(--text-muted); margin:12px 0 28px;">Sin tarjeta de crédito. Sin compromisos.</p>
+    <a href="{{ url_for('auth.register') }}" class="btn btn-primary btn-lg">Crear mi cuenta →</a>
+  </div>
+</section>
+{% endblock %}

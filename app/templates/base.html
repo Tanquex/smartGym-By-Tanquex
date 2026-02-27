@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="csrf-token" content="{{ csrf_token() }}" />
+  <title>{% block title %}SmartGym AI{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💪</text></svg>" />
+  {% block head %}{% endblock %}
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <a href="{{ url_for('auth.index') }}" class="navbar-brand">
+      SmartGym<span>AI</span>
+    </a>
+    {% if current_user.is_authenticated %}
+    <ul class="navbar-nav">
+      <li><a href="{{ url_for('dashboard.index') }}" class="nav-link {% if request.endpoint == 'dashboard.index' %}active{% endif %}">Dashboard</a></li>
+      <li><a href="{{ url_for('routines.list_routines') }}" class="nav-link {% if 'routines' in request.endpoint %}active{% endif %}">Rutinas</a></li>
+      <li><a href="{{ url_for('routines.generate') }}" class="nav-link {% if request.endpoint == 'routines.generate' %}active{% endif %}">✨ Generar con IA</a></li>
+    </ul>
+    <div class="navbar-spacer"></div>
+    <span class="text-sm text-muted" style="margin-right:.75rem;">{{ current_user.name }}</span>
+    <a href="{{ url_for('auth.logout') }}" class="btn btn-outline btn-sm">Salir</a>
+    {% else %}
+    <div class="navbar-spacer"></div>
+    <a href="{{ url_for('auth.login') }}" class="btn btn-outline btn-sm">Entrar</a>
+    <a href="{{ url_for('auth.register') }}" class="btn btn-primary btn-sm">Registrarse</a>
+    {% endif %}
+    <button class="theme-toggle" id="theme-toggle" title="Cambiar tema">🌙</button>
+  </nav>
+
+  <div class="page-wrapper">
+    <!-- Flash messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+    <div class="container" style="padding-top:1rem;">
+      {% for cat, msg in messages %}
+      <div class="alert alert-{{ 'error' if cat == 'error' else 'success' if cat == 'success' else 'info' }}">
+        <span>{{ '❌' if cat == 'error' else '✅' if cat == 'success' else 'ℹ️' }}</span>
+        {{ msg }}
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+  </div>
+
+  <!-- Chat flotante (solo para usuarios autenticados) -->
+  {% if current_user.is_authenticated %}
+  <div class="chat-container">
+    <button class="chat-toggle" id="chat-toggle" title="Chat con tu entrenador">🤖</button>
+    <div class="chat-box" id="chat-box">
+      <div class="chat-header">
+        <div class="chat-avatar">🤖</div>
+        <div class="chat-header-info">
+          <div class="name">Coach Alex</div>
+          <div class="status">En línea — IA Activa</div>
+        </div>
+      </div>
+      <div class="chat-messages" id="chat-messages">
+        <div class="msg assistant">
+          <div class="msg-avatar">🤖</div>
+          <div class="msg-bubble">¡Hola {{ current_user.name }}! 💪 Soy Coach Alex, tu entrenador virtual. Puedo ayudarte con técnica de ejercicios, nutrición o cualquier duda de tu entrenamiento. ¿En qué te ayudo?</div>
+        </div>
+      </div>
+      <div class="chat-input-area">
+        <input type="text" class="chat-input" id="chat-input" placeholder="Pregunta algo..." autocomplete="off" />
+        <button class="chat-send" id="chat-send" title="Enviar">➤</button>
+      </div>
+    </div>
+  </div>
+  {% endif %}
+
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>
